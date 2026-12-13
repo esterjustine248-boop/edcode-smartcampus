@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Edcode Smartcampus — Learn technology. Build your future.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Mozilla PDF.js v3.11.174 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brandCyan: '#06b6d4',
+            brandViolet: '#8b5cf6'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .animate-pulse-dot { animation: pulseDot 1.4s infinite; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Title -->
+      <button type="button" id="headerHomeBtn" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 p-0.5 shadow-md shadow-cyan-500/20 group-active:scale-95 transition-transform">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11 9L5 16L11 23" stroke="#06b6d4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 9L27 16L21 23" stroke="#8b5cf6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 7L14 25" stroke="url(#edGrad)" stroke-width="2.6" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="edGrad" x1="14" y1="7" x2="18" y2="25" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#06b6d4"/>
+                  <stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-cyan-500 to-violet-500 bg-clip-text text-transparent">
+              Edcode Smartcampus
+            </span>
+            <span id="liveSyncBadge" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+              <span id="liveSyncDot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span id="liveSyncText">Local Mode</span>
+            </span>
+            <span id="adminHeaderBadge" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 border border-violet-500/30">
+              Admin
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-none mt-0.5">
+            Learn technology. Build your future.
+          </p>
+        </div>
+      </button>
+
+      <!-- Header Actions: Theme Toggle & Admin Lock -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="themeToggleBtn" aria-label="Toggle dark or light mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 text-violet-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button type="button" id="adminLockBtn" aria-label="Admin Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+          <svg id="lockClosedIcon" class="w-5 h-5 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <svg id="lockOpenIcon" class="w-5 h-5 hidden text-cyan-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[90%] px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold text-white bg-slate-900 dark:bg-slate-800 border border-cyan-500/40 text-center transition-all"></div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-24">
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="space-y-6">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cyan-500 via-sky-600 to-violet-600 p-6 sm:p-8 text-white shadow-xl shadow-violet-500/15">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-lg">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-cyan-200 animate-pulse-dot"></span>
+              <span>Digital Campus Portal</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Edcode Smartcampus
+            </h1>
+            <p class="text-sm sm:text-base text-cyan-50 font-medium">
+              Learn technology. Build your future. Access uploaded books, past papers, daily challenges, AI tutoring, and live student chat.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-1 gap-2.5 shrink-0">
+            <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-2.5 text-center sm:text-left">
+              <div id="statBooksCount" class="text-xl font-extrabold">0</div>
+              <div class="text-[11px] text-cyan-100 uppercase tracking-wider font-semibold">Books & Papers</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-2.5 text-center sm:text-left">
+              <div id="statQuestionsCount" class="text-xl font-extrabold">0</div>
+              <div class="text-[11px] text-cyan-100 uppercase tracking-wider font-semibold">Daily Questions</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-md rounded-2xl px-4 py-2.5 text-center sm:text-left">
+              <div id="statChatCount" class="text-xl font-extrabold">0</div>
+              <div class="text-[11px] text-cyan-100 uppercase tracking-wider font-semibold">Chat Messages</div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+      </div>
+
+      <!-- Admin Control Strip (Hidden unless unlocked) -->
+      <div id="homeAdminBar" class="hidden rounded-2xl p-4 bg-violet-500/10 border border-violet-500/30 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+          <span class="text-xs sm:text-sm font-bold text-violet-700 dark:text-violet-300">Admin Mode Active</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="openCloudSetupBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
+            Cloud Sync Setup
+          </button>
+          <button type="button" id="openChangePinBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-violet-500 transition">
+            Change Admin PIN
+          </button>
+          <button type="button" id="quickLockAdminBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition">
+            Lock Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Quick-Access Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" data-nav-target="library" class="quick-nav-card group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 dark:hover:border-cyan-500 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold group-hover:text-cyan-500 transition-colors">Library</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Read books & past papers by subject with built-in PDF viewer and offline download.
+          </p>
+        </button>
+
+        <button type="button" data-nav-target="daily" class="quick-nav-card group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500 dark:hover:border-violet-500 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold group-hover:text-violet-500 transition-colors">Daily Question</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Practice today's featured subject question and reveal step-by-step solutions.
+          </p>
+        </button>
+
+        <button type="button" data-nav-target="ai" class="quick-nav-card group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 dark:hover:border-cyan-500 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/>
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold group-hover:text-cyan-500 transition-colors">Edcode AI</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Personal study tutor explaining topics clearly in English or Kiswahili.
+          </p>
+        </button>
+
+        <button type="button" data-nav-target="chat" class="quick-nav-card group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500 dark:hover:border-violet-500 shadow-sm hover:shadow-md transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold group-hover:text-violet-500 transition-colors">Student Chat</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Join the live campus discussion room to ask peers and share study tips.
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LIBRARY VIEW ==================== -->
+    <section id="view-library" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold">Study Library</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Browse uploaded books and past examination papers</p>
+        </div>
+        <button type="button" id="toggleUploadPanelBtn" class="hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600 shadow-md hover:opacity-95 transition">
+          + Upload PDF Books
+        </button>
+      </div>
+
+      <!-- ADMIN ONLY: Multi-PDF Upload Panel -->
+      <div id="adminUploadPanel" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-violet-500/40 p-5 shadow-lg space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm sm:text-base text-violet-600 dark:text-violet-400">
+            Admin Uploader (Up to 50 MB per PDF)
+          </h3>
+          <button type="button" id="closeUploadPanelBtn" class="text-xs text-slate-400 hover:text-slate-600">Close</button>
+        </div>
+
+        <form id="pdfUploadForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Subject</label>
+              <select id="uploadSubject" required class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs font-medium">
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="Geography">Geography</option>
+                <option value="Biology">Biology</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="History">History</option>
+                <option value="Kiswahili">Kiswahili</option>
+                <option value="Language">Language</option>
+                <option value="Academic communication">Academic communication</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Material Type</label>
+              <select id="uploadType" required class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs font-medium">
+                <option value="Books">Books</option>
+                <option value="Past papers">Past papers</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Author / Exam Board (Optional)</label>
+              <input type="text" id="uploadAuthor" placeholder="e.g., NECTA / Tanzania Institute of Education" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Split Book Group Name (Optional)</label>
+              <input type="text" id="uploadGroupName" placeholder="Same name groups files into Part 1, 2, 3..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">Select PDF File(s) — Max 50 MB each</label>
+            <input type="file" id="uploadPdfFiles" accept="application/pdf,.pdf" multiple required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500/15 file:text-cyan-700 dark:file:text-cyan-300 hover:file:bg-cyan-500/25 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-1">Tip: Connect Cloud Sync Setup so uploaded books stay permanently saved across all student devices.</p>
+          </div>
+
+          <!-- Upload Progress Bar -->
+          <div id="uploadProgressBox" class="hidden space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span id="uploadProgressLabel" class="text-cyan-600 dark:text-cyan-400">Uploading...</span>
+              <span id="uploadProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="uploadProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-violet-600 transition-all duration-200" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button type="submit" id="submitUploadBtn" class="w-full py-3 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600 shadow-md hover:opacity-95 transition">
+            Save & Publish to Library
+          </button>
+        </form>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="space-y-3">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="librarySearchInput" placeholder="Search by book title or author..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:border-cyan-500" />
+        </div>
+
+        <!-- Type Filter Tabs with Live Counts -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="typeFilterBar">
+          <button type="button" data-type="All" class="type-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-sm">
+            All (<span id="countTypeAll">0</span>)
+          </button>
+          <button type="button" data-type="Books" class="type-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+            Books (<span id="countTypeBooks">0</span>)
+          </button>
+          <button type="button" data-type="Past papers" class="type-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+            Past papers (<span id="countTypePapers">0</span>)
+          </button>
+        </div>
+
+        <!-- Subject Filter Pills -->
+        <div id="subjectFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Books Grid -->
+      <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+      <!-- Empty Library State -->
+      <div id="emptyLibraryState" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-800 p-10 text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-500 mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-sm">No books or past papers found</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">
+          The library currently has no items matching your filter. Uploaded materials appear here automatically.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DAILY QUESTION VIEW ==================== -->
+    <section id="view-daily" class="hidden space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold">Daily Question</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Challenge yourself before revealing the answer</p>
+        </div>
+        <button type="button" id="toggleQuestionFormBtn" class="hidden px-4 py-2.5 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-cyan-500 shadow-md">
+          + Post Question
+        </button>
+      </div>
+
+      <!-- ADMIN ONLY: Post Daily Question Form -->
+      <div id="adminQuestionPanel" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-violet-500/40 p-5 shadow-lg space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm text-violet-600 dark:text-violet-400">Post New Daily Question</h3>
+          <button type="button" id="closeQuestionFormBtn" class="text-xs text-slate-400">Close</button>
+        </div>
+        <form id="dailyQuestionForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Subject</label>
+            <select id="dqSubject" required class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs font-medium">
+              <option value="Chemistry">Chemistry</option>
+              <option value="Physics">Physics</option>
+              <option value="Geography">Geography</option>
+              <option value="Biology">Biology</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="History">History</option>
+              <option value="Kiswahili">Kiswahili</option>
+              <option value="Language">Language</option>
+              <option value="Academic communication">Academic communication</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Question</label>
+            <textarea id="dqQuestionText" rows="3" required placeholder="Type today's challenge question..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-xs"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Answer / Explanation (Optional)</label>
+            <textarea id="dqAnswerText" rows="3" placeholder="Provide the solution so students can check their work..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-xs"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600 shadow-md">
+            Publish Daily Question
+          </button>
+        </form>
+      </div>
+
+      <div id="featuredQuestionContainer"></div>
+
+      <div id="earlierQuestionsWrapper" class="hidden space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Earlier Questions</h3>
+        <div id="earlierQuestionsList" class="space-y-3"></div>
+      </div>
+
+      <div id="emptyQuestionsState" class="hidden rounded-3xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-800 p-10 text-center space-y-2">
+        <h3 class="font-bold text-sm">No Daily Questions Yet</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">New subject challenges posted by your instructor will appear here.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EDCODE AI VIEW ==================== -->
+    <section id="view-ai" class="hidden flex flex-col h-[calc(100vh-10.5rem)]">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 text-white flex items-center justify-center font-extrabold text-xs shadow">
+            AI
+          </div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base">Edcode AI Tutor</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Step-by-step explanations • English & Kiswahili</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="aiLangSelect" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-semibold">
+            <option value="Auto">Language: Auto</option>
+            <option value="English">English</option>
+            <option value="Kiswahili">Kiswahili</option>
+          </select>
+          <button type="button" id="clearAiChatBtn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            New Topic
+          </button>
+        </div>
+      </div>
+
+      <div id="aiMessagesContainer" class="flex-1 overflow-y-auto py-4 space-y-4 no-scrollbar">
+        <div class="rounded-2xl bg-gradient-to-br from-cyan-500/10 to-violet-500/10 border border-cyan-500/20 p-4 text-xs sm:text-sm space-y-1.5">
+          <p class="font-bold text-cyan-700 dark:text-cyan-300">Habari! Welcome to Edcode AI.</p>
+          <p class="text-slate-600 dark:text-slate-300">
+            Ask any question in <strong>English</strong> or <strong>Kiswahili</strong>. I will explain step-by-step in simple language and remember your follow-up questions.
+          </p>
+        </div>
+      </div>
+
+      <form id="aiChatForm" class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+        <input type="text" id="aiPromptInput" placeholder="Ask a study question (English or Kiswahili)..." required class="flex-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-cyan-500" />
+        <button type="submit" id="aiSendBtn" class="px-4 py-3 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600 shadow-md hover:opacity-95 disabled:opacity-50 transition">
+          Ask AI
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== 5. STUDENT CHAT VIEW ==================== -->
+    <section id="view-chat" class="hidden flex flex-col h-[calc(100vh-10.5rem)]">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 class="font-extrabold text-sm sm:text-base">Campus Study Chat</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Open room • Latest 100 messages live</p>
+        </div>
+        <button type="button" id="editChatNameBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">
+          <span id="currentChatNameLabel">Set Name</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="chatMessagesList" class="flex-1 overflow-y-auto py-4 space-y-3 no-scrollbar"></div>
+
+      <div id="emptyChatState" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6">
+        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">No messages in the study room yet.</p>
+        <p class="text-[11px] text-slate-400 mt-1">Be the first student to say hello!</p>
+      </div>
+
+      <form id="studentChatForm" class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+        <div class="flex items-center gap-2">
+          <input type="text" id="chatMessageInput" maxlength="500" placeholder="Write a message to fellow students..." required class="flex-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-xs sm:text-sm focus:outline-none focus:border-violet-500" />
+          <button type="submit" class="px-4 py-3 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-cyan-500 shadow-md">
+            Send
+          </button>
+        </div>
+        <div class="flex justify-between px-1 text-[10px] text-slate-400">
+          <span>Respectful academic discussion only</span>
+          <span id="chatCharCounter">0 / 500</span>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto grid grid-cols-5 h-16">
+      <button type="button" data-tab="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-cyan-600 dark:text-cyan-400 font-bold text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" data-tab="library" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Library</span>
+      </button>
+      <button type="button" data-tab="daily" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span>Daily Q</span>
+      </button>
+      <button type="button" data-tab="ai" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2"/></svg>
+        <span>Edcode AI</span>
+      </button>
+      <button type="button" data-tab="chat" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chat</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL 1: IN-APP PDF READER (PDF.JS CANVAS) ==================== -->
+  <div id="pdfReaderModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex flex-col">
+    <div class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2">
+          <span id="readerSubjectTag" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">Subject</span>
+          <span id="readerPartTag" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">Part 1</span>
+        </div>
+        <h3 id="readerBookTitle" class="font-bold text-xs sm:text-sm truncate mt-0.5">Book Title</h3>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="pdfZoomOutBtn" title="Zoom Out" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold hover:bg-slate-200 dark:hover:bg-slate-700">-</button>
+        <button type="button" id="pdfZoomFitBtn" title="Fit Width" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700">Fit</button>
+        <button type="button" id="pdfZoomInBtn" title="Zoom In" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold hover:bg-slate-200 dark:hover:bg-slate-700">+</button>
+        <button type="button" id="readerDownloadBtn" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold hover:bg-cyan-500/25">
+          Download
+        </button>
+        <button type="button" id="closeReaderBtn" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/25">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <div id="pdfCanvasViewport" class="flex-1 overflow-auto p-3 sm:p-6 flex flex-col items-center justify-start bg-slate-200/70 dark:bg-slate-950">
+      <div id="pdfLoadingSpinner" class="my-auto text-center space-y-2">
+        <div class="w-9 h-9 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Rendering PDF page...</p>
+      </div>
+      <div id="pdfErrorBox" class="hidden my-auto max-w-md rounded-2xl bg-white dark:bg-slate-900 p-6 text-center space-y-3 border border-rose-500/30">
+        <p id="pdfErrorText" class="text-xs text-rose-500 font-semibold"></p>
+      </div>
+      <canvas id="pdfRenderCanvas" class="hidden shadow-2xl rounded-lg bg-white max-w-none"></canvas>
+    </div>
+
+    <!-- Admin-Only Private Reading Progress & Notes Bar -->
+    <div id="readerAdminNotesPanel" class="hidden bg-violet-950/90 text-white border-t border-violet-500/40 px-4 py-2.5">
+      <div class="max-w-4xl mx-auto flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-bold text-violet-300">Private Admin Notes:</span>
+        <select id="adminNoteStatus" class="rounded-lg bg-slate-900 border border-violet-500/40 px-2 py-1 text-xs">
+          <option value="Not Started">Not Started</option>
+          <option value="Reading">Reading</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <input type="text" id="adminNoteText" placeholder="Add private bookmark note..." class="flex-1 min-w-[150px] rounded-lg bg-slate-900 border border-violet-500/40 px-2.5 py-1 text-xs" />
+        <button type="button" id="saveAdminNoteBtn" class="px-3 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 font-bold">
+          Save Note
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between gap-2">
+      <button type="button" id="pdfPrevPageBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold disabled:opacity-40">
+        ← Prev
+      </button>
+
+      <div class="flex items-center gap-1.5 text-xs font-bold">
+        <span>Page</span>
+        <input type="number" id="pdfPageInput" min="1" value="1" class="w-14 text-center rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 py-1 text-xs font-bold" />
+        <span>of <span id="pdfTotalPagesLabel">1</span></span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="pdfNextPageBtn" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-white text-xs font-bold disabled:opacity-40">
+          Next →
+        </button>
+        <button type="button" id="pdfNextPartBtn" class="hidden px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold shadow">
+          Next Part »
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADMIN PIN UNLOCK ==================== -->
+  <div id="adminPinModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <h3 class="font-extrabold text-base">Admin Access</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Enter your Admin PIN to upload or manage content (Default: 1234).</p>
+      </div>
+      <form id="adminPinForm" class="space-y-3">
+        <input type="password" id="adminPinInput" inputmode="numeric" maxlength="10" placeholder="Enter PIN" required class="w-full text-center tracking-widest font-extrabold text-lg rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-3" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="cancelAdminPinBtn" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Cancel</button>
+          <button type="submit" class="py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CHANGE ADMIN PIN ==================== -->
+  <div id="changePinModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <h3 class="font-extrabold text-base text-center">Change Admin PIN</h3>
+      <form id="changePinForm" class="space-y-3">
+        <input type="password" id="newAdminPinInput" inputmode="numeric" minlength="4" maxlength="10" placeholder="New PIN (min 4 digits)" required class="w-full text-center tracking-widest font-extrabold text-lg rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 py-3" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="cancelChangePinBtn" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Cancel</button>
+          <button type="submit" class="py-2.5 rounded-xl text-xs font-bold text-white bg-violet-600">Save PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: EDIT BOOK DETAILS ==================== -->
+  <div id="editBookModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <h3 class="font-extrabold text-base">Edit Book Details</h3>
+      <form id="editBookForm" class="space-y-3">
+        <input type="hidden" id="editBookId" />
+        <div>
+          <label class="block text-xs font-semibold mb-1">Book Title</label>
+          <input type="text" id="editBookTitle" required class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Subject</label>
+          <select id="editBookSubject" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs">
+            <option value="Chemistry">Chemistry</option>
+            <option value="Physics">Physics</option>
+            <option value="Geography">Geography</option>
+            <option value="Biology">Biology</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="History">History</option>
+            <option value="Kiswahili">Kiswahili</option>
+            <option value="Language">Language</option>
+            <option value="Academic communication">Academic communication</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Material Type</label>
+          <select id="editBookType" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs">
+            <option value="Books">Books</option>
+            <option value="Past papers">Past papers</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" id="cancelEditBookBtn" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Cancel</button>
+          <button type="submit" class="py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: STUDENT CHAT NAME ==================== -->
+  <div id="chatNameModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <h3 class="font-extrabold text-base">Your Student Chat Name</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Choose a display name for the Campus Study Chat.</p>
+      </div>
+      <form id="chatNameForm" class="space-y-3">
+        <input type="text" id="chatNameInput" maxlength="25" placeholder="e.g., Amina_Form6" required class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-semibold" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="cancelChatNameBtn" class="py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Cancel</button>
+          <button type="submit" class="py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: CLOUD SYNC SETUP (CUSTOM FIREBASE CONFIG) ==================== -->
+  <div id="cloudSetupModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="space-y-1">
+        <h3 class="font-extrabold text-base">Permanent Cloud Sync (Firebase)</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Paste your free Firebase Web App config JSON below so uploaded books, questions, and chat persist permanently across all student devices.
+        </p>
+      </div>
+      <form id="cloudSetupForm" class="space-y-3">
+        <textarea id="firebaseConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","appId":"..."}' class="w-full rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-3 text-xs font-mono"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="clearCloudConfigBtn" class="px-3 py-2.5 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10">Reset</button>
+          <div class="flex gap-2">
+            <button type="button" id="cancelCloudSetupBtn" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Cancel</button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600">Connect Cloud</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref as storageRef,
+      uploadBytesResumable,
+      getDownloadURL,
+      deleteObject
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const SUBJECTS = [
+      "All",
+      "Chemistry",
+      "Physics",
+      "Geography",
+      "Biology",
+      "Mathematics",
+      "History",
+      "Kiswahili",
+      "Language",
+      "Academic communication"
+    ];
+
+    const COVER_GRADIENTS = [
+      "from-cyan-500 to-blue-600",
+      "from-violet-600 to-indigo-600",
+      "from-teal-500 to-cyan-600",
+      "from-fuchsia-600 to-violet-600",
+      "from-sky-500 to-violet-600",
+      "from-emerald-500 to-teal-600"
+    ];
+
+    const MAX_PDF_BYTES = 50 * 1024 * 1024; // 50 MB
+    const IDB_NAME = "edcode_smartcampus_pdfs";
+    const IDB_STORE = "pdf_files";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "edcode-smartcampus";
+
+    let db = null;
+    let auth = null;
+    let storage = null;
+    let currentUser = null;
+    let useFirebase = false;
+
+    const state = {
+      activeTab: "home",
+      isAdmin: false,
+      adminPin: localStorage.getItem("edcode_admin_pin") || "1234",
+      books: [],
+      questions: [],
+      chatMessages: [],
+      selectedType: "All",
+      selectedSubject: "All",
+      searchQuery: "",
+      revealedAnswers: {},
+      chatName: localStorage.getItem("edcode_chat_name") || "",
+      readingProgress: JSON.parse(localStorage.getItem("edcode_reading_progress") || "{}"),
+      adminNotes: JSON.parse(localStorage.getItem("edcode_admin_notes") || "{}"),
+      aiHistory: [],
+      aiBusy: false,
+      reader: {
+        book: null,
+        pdfDoc: null,
+        currentPage: 1,
+        totalPages: 1,
+        zoomScale: null,
+        renderTask: null
+      }
+    };
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      banner.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add("hidden"), 3200);
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "";
+      const d = new Date(ts);
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getInitials(title) {
+      const words = String(title || "ED").trim().split(/\s+/);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return String(title || "ED").slice(0, 2).toUpperCase();
+    }
+
+    function getCoverGradient(seed) {
+      let sum = 0;
+      const s = String(seed || "");
+      for (let i = 0; i < s.length; i++) sum += s.charCodeAt(i);
+      return COVER_GRADIENTS[sum % COVER_GRADIENTS.length];
+    }
+
+    function setSyncStatus(isLive, label) {
+      const badge = document.getElementById("liveSyncBadge");
+      const dot = document.getElementById("liveSyncDot");
+      const text = document.getElementById("liveSyncText");
+      text.textContent = label;
+      if (isLive) {
+        badge.className =
+          "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot";
+      } else {
+        badge.className =
+          "inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30";
+        dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
+      }
+    }
+
+    // ==================== THEME & NAVIGATION ====================
+    function initTheme() {
+      const saved = localStorage.getItem("edcode_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setDarkMode(saved ? saved === "dark" : prefersDark);
+    }
+
+    function setDarkMode(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      document.getElementById("sunIcon").classList.toggle("hidden", !isDark);
+      document.getElementById("moonIcon").classList.toggle("hidden", isDark);
+      localStorage.setItem("edcode_theme", isDark ? "dark" : "light");
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["home", "library", "daily", "ai", "chat"].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+
+      document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "bottom-nav-btn flex flex-col items-center justify-center gap-1 text-cyan-600 dark:text-cyan-400 font-bold text-[11px]"
+          : "bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 font-medium text-[11px]";
+      });
+
+      if (tabName === "chat" && !state.chatName) {
+        document.getElementById("chatNameModal").classList.remove("hidden");
+      }
+    }
+
+    function updateAdminVisibility() {
+      const adminEls = [
+        "adminHeaderBadge",
+        "homeAdminBar",
+        "toggleUploadPanelBtn",
+        "toggleQuestionFormBtn"
+      ];
+      adminEls.forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", !state.isAdmin);
+      });
+      document.getElementById("lockClosedIcon").classList.toggle("hidden", state.isAdmin);
+      document.getElementById("lockOpenIcon").classList.toggle("hidden", !state.isAdmin);
+
+      if (!state.isAdmin) {
+        document.getElementById("adminUploadPanel").classList.add("hidden");
+        document.getElementById("adminQuestionPanel").classList.add("hidden");
+      }
+      renderAll();
+    }
+
+    // ==================== INDEXEDDB PDF STORAGE & LOCAL RECOVERY ====================
+    function openPdfDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const dbInst = req.result;
+          if (!dbInst.objectStoreNames.contains(IDB_STORE)) {
+            dbInst.createObjectStore(IDB_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function savePdfToIDB(id, arrayBuffer, fileName, meta = null) {
+      try {
+        const idb = await openPdfDB();
+        return await new Promise((resolve, reject) => {
+          const tx = idb.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put({
+            id,
+            arrayBuffer,
+            fileName,
+            meta,
+            savedAt: Date.now()
+          });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function getPdfFromIDB(id) {
+      try {
+        const idb = await openPdfDB();
+        return await new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function getAllLocalBooksFromIDB() {
+      try {
+        const idb = await openPdfDB();
+        return await new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => {
+            const records = req.result || [];
+            const recovered = records
+              .filter((r) => r && r.meta)
+              .map((r) => ({ id: r.id, ...r.meta }));
+            resolve(recovered);
+          };
+          req.onerror = () => resolve([]);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function deletePdfFromIDB(id) {
+      try {
+        const idb = await openPdfDB();
+        const tx = idb.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).delete(id);
+      } catch (e) {}
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function updateHomeStats() {
+      document.getElementById("statBooksCount").textContent = state.books.length;
+      document.getElementById("statQuestionsCount").textContent = state.questions.length;
+      document.getElementById("statChatCount").textContent = state.chatMessages.length;
+    }
+
+    function renderSubjectPills() {
+      const bar = document.getElementById("subjectFilterBar");
+      bar.innerHTML = "";
+      SUBJECTS.forEach((subj) => {
+        const active = state.selectedSubject === subj;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = active
+          ? "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-white shadow-sm"
+          : "shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300";
+        btn.textContent = subj;
+        btn.addEventListener("click", () => {
+          state.selectedSubject = subj;
+          renderLibrary();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderLibrary() {
+      // Type counts
+      const totalAll = state.books.length;
+      const totalBooks = state.books.filter((b) => b.type === "Books").length;
+      const totalPapers = state.books.filter((b) => b.type === "Past papers").length;
+      document.getElementById("countTypeAll").textContent = totalAll;
+      document.getElementById("countTypeBooks").textContent = totalBooks;
+      document.getElementById("countTypePapers").textContent = totalPapers;
+
+      document.querySelectorAll(".type-filter-btn").forEach((btn) => {
+        const active = btn.dataset.type === state.selectedType;
+        btn.className = active
+          ? "type-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-sm"
+          : "type-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300";
+      });
+
+      renderSubjectPills();
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.books.filter((b) => {
+        const matchType = state.selectedType === "All" || b.type === state.selectedType;
+        const matchSubj = state.selectedSubject === "All" || b.subject === state.selectedSubject;
+        const matchSearch =
+          !q ||
+          (b.title || "").toLowerCase().includes(q) ||
+          (b.author || "").toLowerCase().includes(q) ||
+          (b.groupName || "").toLowerCase().includes(q);
+        return matchType && matchSubj && matchSearch;
+      });
+
+      // Group split books
+      const groupedMap = new Map();
+      const displayItems = [];
+      filtered.forEach((book) => {
+        const grp = (book.groupName || "").trim();
+        if (grp) {
+          if (!groupedMap.has(grp)) {
+            const entry = { isSplit: true, displayTitle: grp, parts: [] };
+            groupedMap.set(grp, entry);
+            displayItems.push(entry);
+          }
+          groupedMap.get(grp).parts.push(book);
+        } else {
+          displayItems.push({ isSplit: false, displayTitle: book.title, parts: [book] });
+        }
+      });
+
+      displayItems.forEach((item) => {
+        item.parts.sort((a, b) => (a.partNumber || 1) - (b.partNumber || 1));
+      });
+
+      const grid = document.getElementById("booksGrid");
+      const emptyState = document.getElementById("emptyLibraryState");
+      grid.innerHTML = "";
+
+      if (displayItems.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      displayItems.forEach((item) => {
+        const primary = item.parts[0];
+        const initials = getInitials(item.displayTitle);
+        const grad = getCoverGradient(item.displayTitle);
+        const savedPage = state.readingProgress[primary.id];
+        const noteInfo = state.adminNotes[primary.id];
+
+        const cardEl = document.createElement("div");
+        cardEl.className =
+          "rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3.5 shadow-sm";
+
+        cardEl.innerHTML = `
+          <div class="flex items-start gap-3.5">
+            <div class="w-14 h-16 rounded-2xl bg-gradient-to-br ${grad} text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-md">
+              ${escapeHtml(initials)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+                  ${escapeHtml(primary.subject)}
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300">
+                  ${escapeHtml(primary.type)}
+                </span>
+              </div>
+              <h3 class="font-bold text-sm leading-snug line-clamp-2">${escapeHtml(item.displayTitle)}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                ${escapeHtml(primary.author || "Edcode Library")}${savedPage ? ` • Page ${savedPage}` : ""}
+              </p>
+            </div>
+          </div>
+          <div class="parts-container flex flex-wrap gap-1.5"></div>
+          <div class="actions-container flex items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800"></div>
+          <div class="admin-tools-container ${state.isAdmin ? "" : "hidden"} pt-2 border-t border-violet-500/20 flex items-center justify-between gap-2 text-[11px]"></div>
+        `;
+
+        const partsContainer = cardEl.querySelector(".parts-container");
+        if (item.isSplit) {
+          item.parts.forEach((partBook, idx) => {
+            const pBtn = document.createElement("button");
+            pBtn.type = "button";
+            pBtn.className =
+              "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 hover:bg-violet-500/25 transition";
+            pBtn.textContent = `Part ${partBook.partNumber || idx + 1}`;
+            pBtn.addEventListener("click", () => openPdfReader(partBook));
+            partsContainer.appendChild(pBtn);
+          });
+        } else {
+          partsContainer.remove();
+        }
+
+        const actionsContainer = cardEl.querySelector(".actions-container");
+        const readBtn = document.createElement("button");
+        readBtn.type = "button";
+        readBtn.className =
+          "flex-1 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-violet-600 shadow-sm hover:opacity-95 transition";
+        readBtn.textContent = item.isSplit ? "Read Part 1" : "Read PDF";
+        readBtn.addEventListener("click", () => openPdfReader(primary));
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className =
+          "px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+        dlBtn.textContent = "Download";
+        dlBtn.addEventListener("click", () => downloadBookPdf(primary));
+
+        actionsContainer.append(readBtn, dlBtn);
+
+        if (state.isAdmin) {
+          const adminContainer = cardEl.querySelector(".admin-tools-container");
+          const statusSpan = document.createElement("span");
+          statusSpan.className = "text-violet-600 dark:text-violet-300 font-semibold truncate";
+          statusSpan.textContent = noteInfo
+            ? `${noteInfo.status}${noteInfo.note ? `: ${noteInfo.note}` : ""}`
+            : "Status: Not Started";
+
+          const btnGroup = document.createElement("div");
+          btnGroup.className = "flex items-center gap-1.5 shrink-0";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-bold";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => openEditBookModal(primary));
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 font-bold";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => deleteBookRecord(primary));
+
+          btnGroup.append(editBtn, delBtn);
+          adminContainer.append(statusSpan, btnGroup);
+        }
+
+        grid.appendChild(cardEl);
+      });
+    }
+
+    function renderDailyQuestions() {
+      const featuredEl = document.getElementById("featuredQuestionContainer");
+      const earlierWrap = document.getElementById("earlierQuestionsWrapper");
+      const earlierList = document.getElementById("earlierQuestionsList");
+      const emptyEl = document.getElementById("emptyQuestionsState");
+
+      featuredEl.innerHTML = "";
+      earlierList.innerHTML = "";
+
+      if (state.questions.length === 0) {
+        earlierWrap.classList.add("hidden");
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      featuredEl.appendChild(createQuestionCard(state.questions[0], true));
+
+      if (state.questions.length > 1) {
+        earlierWrap.classList.remove("hidden");
+        state.questions.slice(1).forEach((q) => {
+          earlierList.appendChild(createQuestionCard(q, false));
+        });
+      } else {
+        earlierWrap.classList.add("hidden");
+      }
+    }
+
+    function createQuestionCard(item, isFeatured) {
+      const card = document.createElement("div");
+      card.className = isFeatured
+        ? "rounded-3xl bg-gradient-to-br from-cyan-500/10 via-white to-violet-500/10 dark:from-cyan-500/15 dark:via-slate-900 dark:to-violet-500/15 border-2 border-cyan-500/40 p-5 space-y-3 shadow-md"
+        : "rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5";
+
+      const isRevealed = !!state.revealedAnswers[item.id];
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            ${isFeatured ? '<span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 text-white">Today\'s Challenge</span>' : ""}
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300">${escapeHtml(item.subject)}</span>
+          </div>
+          <div class="q-admin-slot flex items-center gap-2">
+            <span class="text-[10px] text-slate-400">${formatTime(item.createdAt)}</span>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold leading-relaxed whitespace-pre-line">${escapeHtml(item.question)}</p>
+        <div class="q-answer-slot space-y-2"></div>
+      `;
+
+      if (state.isAdmin) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-500 text-[10px] font-bold";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => deleteQuestionRecord(item.id));
+        card.querySelector(".q-admin-slot").appendChild(delBtn);
+      }
+
+      if (item.answer && item.answer.trim()) {
+        const ansSlot = card.querySelector(".q-answer-slot");
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className =
+          "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/25 transition";
+        toggleBtn.textContent = isRevealed ? "Hide Answer" : "Show Answer";
+        toggleBtn.addEventListener("click", () => {
+          state.revealedAnswers[item.id] = !state.revealedAnswers[item.id];
+          renderDailyQuestions();
+        });
+        ansSlot.appendChild(toggleBtn);
+
+        if (isRevealed) {
+          const ansBox = document.createElement("div");
+          ansBox.className =
+            "rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3.5 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line";
+          ansBox.innerHTML = `<strong class="block text-emerald-700 dark:text-emerald-300 mb-1">Answer & Solution:</strong>${escapeHtml(item.answer)}`;
+          ansSlot.appendChild(ansBox);
+        }
+      }
+
+      return card;
+    }
+
+    function renderChat() {
+      const list = document.getElementById("chatMessagesList");
+      const empty = document.getElementById("emptyChatState");
+      document.getElementById("currentChatNameLabel").textContent = state.chatName || "Set Name";
+
+      list.innerHTML = "";
+      if (state.chatMessages.length === 0) {
+        list.classList.add("hidden");
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      list.classList.remove("hidden");
+
+      state.chatMessages.slice(-100).forEach((msg) => {
+        const isMe = state.chatName && msg.sender === state.chatName;
+        const row = document.createElement("div");
+        row.className = isMe ? "flex flex-col items-end" : "flex flex-col items-start";
+
+        const bubble = document.createElement("div");
+        bubble.className = isMe
+          ? "max-w-[82%] rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-violet-600 text-white px-3.5 py-2.5 text-xs sm:text-sm shadow-sm"
+          : "max-w-[82%] rounded-2xl rounded-bl-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3.5 py-2.5 text-xs sm:text-sm shadow-sm";
+
+        bubble.innerHTML = `
+          <div class="flex items-center justify-between gap-3 mb-1">
+            <span class="text-[11px] font-bold ${isMe ? "text-cyan-100" : "text-cyan-600 dark:text-cyan-400"}">
+              ${escapeHtml(msg.sender || "Student")}
+            </span>
+            <span class="text-[10px] ${isMe ? "text-white/75" : "text-slate-400"}">
+              ${formatTime(msg.createdAt)}
+            </span>
+          </div>
+          <p class="whitespace-pre-line break-words leading-relaxed">${escapeHtml(msg.text)}</p>
+        `;
+
+        row.appendChild(bubble);
+
+        if (state.isAdmin) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "mt-1 px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-500 text-[10px] font-bold";
+          delBtn.textContent = "Remove";
+          delBtn.addEventListener("click", () => deleteChatMessage(msg.id));
+          row.appendChild(delBtn);
+        }
+
+        list.appendChild(row);
+      });
+
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function renderAll() {
+      updateHomeStats();
+      renderLibrary();
+      renderDailyQuestions();
+      renderChat();
+    }
+
+    // ==================== MULTI-PDF UPLOAD (UP TO 50MB EACH -> FIREBASE STORAGE + FIRESTORE) ====================
+    function uploadPdfToFirebaseStorage(storagePath, file, onProgress) {
+      return new Promise((resolve, reject) => {
+        const fileRef = storageRef(storage, storagePath);
+        const task = uploadBytesResumable(fileRef, file, { contentType: "application/pdf" });
+        task.on(
+          "state_changed",
+          (snap) => {
+            if (snap.totalBytes > 0 && onProgress) {
+              onProgress(snap.bytesTransferred / snap.totalBytes);
+            }
+          },
+          (err) => reject(err),
+          async () => {
+            try {
+              const url = await getDownloadURL(task.snapshot.ref);
+              resolve(url);
+            } catch (e) {
+              reject(e);
+            }
+          }
+        );
+      });
+    }
+
+    async function handlePdfUpload(e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      const fileInput = document.getElementById("uploadPdfFiles");
+      const files = Array.from(fileInput.files || []);
+      if (files.length === 0) {
+        showToast("Please select at least one PDF file.");
+        return;
+      }
+
+      for (const file of files) {
+        if (file.size > MAX_PDF_BYTES) {
+          showToast(`"${file.name}" exceeds the 50 MB limit (${(file.size / (1024 * 1024)).toFixed(1)} MB).`);
+          return;
+        }
+      }
+
+      const subject = document.getElementById("uploadSubject").value;
+      const type = document.getElementById("uploadType").value;
+      const author = document.getElementById("uploadAuthor").value.trim();
+      const groupName = document.getElementById("uploadGroupName").value.trim();
+
+      const progressBox = document.getElementById("uploadProgressBox");
+      const progressBar = document.getElementById("uploadProgressBar");
+      const progressPct = document.getElementById("uploadProgressPct");
+      const progressLabel = document.getElementById("uploadProgressLabel");
+      const submitBtn = document.getElementById("submitUploadBtn");
+
+      progressBox.classList.remove("hidden");
+      submitBtn.disabled = true;
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const pdfStorageKey = `pdf_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+          const storagePath = `artifacts/${appId}/public/books/${pdfStorageKey}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+
+          const arrayBuffer = await file.arrayBuffer();
+
+          let downloadURL = "";
+          if (useFirebase && currentUser && storage) {
+            progressLabel.textContent = `Uploading "${file.name}" to cloud (${i + 1}/${files.length})...`;
+            downloadURL = await uploadPdfToFirebaseStorage(storagePath, file, (ratio) => {
+              const overallPct = Math.round(((i + ratio) / files.length) * 100);
+              progressBar.style.width = `${overallPct}%`;
+              progressPct.textContent = `${overallPct}%`;
+            });
+          } else {
+            const pct = Math.round(((i + 1) / files.length) * 100);
+            progressLabel.textContent = `Saving "${file.name}" (${i + 1}/${files.length})...`;
+            progressBar.style.width = `${pct}%`;
+            progressPct.textContent = `${pct}%`;
+          }
+
+          const cleanTitle = file.name.replace(/\.pdf$/i, "");
+          const metadata = {
+            title: cleanTitle,
+            subject,
+            type,
+            author,
+            groupName,
+            partNumber: groupName ? i + 1 : 1,
+            fileName: file.name,
+            fileSize: file.size,
+            pdfStorageKey,
+            storagePath: downloadURL ? storagePath : "",
+            downloadURL,
+            createdAt: Date.now() + i
+          };
+
+          await savePdfToIDB(pdfStorageKey, arrayBuffer, file.name, metadata);
+
+          if (useFirebase && currentUser && db) {
+            const colRef = collection(db, "artifacts", appId, "public", "data", "edcode_books");
+            await addDoc(colRef, metadata);
+          } else {
+            state.books.unshift({ id: pdfStorageKey, ...metadata });
+          }
+        }
+
+        e.target.reset();
+        document.getElementById("adminUploadPanel").classList.add("hidden");
+        renderAll();
+        showToast(
+          useFirebase
+            ? `${files.length} PDF(s) synced live to all students!`
+            : `${files.length} PDF(s) saved locally! Connect Cloud Sync for permanent storage.`
+        );
+      } catch (err) {
+        showToast("Upload failed. Check your internet connection or storage rules.");
+      } finally {
+        submitBtn.disabled = false;
+        setTimeout(() => progressBox.classList.add("hidden"), 800);
+      }
+    }
+
+    // ==================== EDIT & DELETE BOOKS ====================
+    function openEditBookModal(book) {
+      document.getElementById("editBookId").value = book.id;
+      document.getElementById("editBookTitle").value = book.title;
+      document.getElementById("editBookSubject").value = book.subject;
+      document.getElementById("editBookType").value = book.type;
+      document.getElementById("editBookModal").classList.remove("hidden");
+    }
+
+    async function handleEditBookSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById("editBookId").value;
+      const title = document.getElementById("editBookTitle").value.trim();
+      const subject = document.getElementById("editBookSubject").value;
+      const type = document.getElementById("editBookType").value;
+
+      const idx = state.books.findIndex((b) => b.id === id);
+      if (idx !== -1) {
+        state.books[idx] = { ...state.books[idx], title, subject, type };
+      }
+
+      if (useFirebase && currentUser) {
+        try {
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "edcode_books", id), {
+            title,
+            subject,
+            type
+          });
+        } catch (err) {}
+      }
+
+      document.getElementById("editBookModal").classList.add("hidden");
+      renderAll();
+      showToast("Book updated.");
+    }
+
+    async function deleteBookRecord(book) {
+      state.books = state.books.filter((b) => b.id !== book.id);
+      if (book.pdfStorageKey) {
+        await deletePdfFromIDB(book.pdfStorageKey);
+      }
+      if (useFirebase && currentUser) {
+        if (book.storagePath && storage) {
+          try {
+            await deleteObject(storageRef(storage, book.storagePath));
+          } catch (err) {}
+        }
+        try {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "edcode_books", book.id));
+        } catch (err) {}
+      }
+      renderAll();
+      showToast("Book deleted from Library.");
+    }
+
+    // ==================== IN-APP PDF READER (PDF.JS CANVAS) ====================
+    async function resolveBookArrayBuffer(book) {
+      const localRecord = await getPdfFromIDB(book.pdfStorageKey || book.id);
+      if (localRecord && localRecord.arrayBuffer) {
+        return localRecord.arrayBuffer.slice(0);
+      }
+
+      if (book.downloadURL) {
+        const response = await fetch(book.downloadURL);
+        if (!response.ok) {
+          throw new Error("Could not download PDF from cloud storage.");
+        }
+        const buffer = await response.arrayBuffer();
+        await savePdfToIDB(book.pdfStorageKey || book.id, buffer, book.fileName || `${book.title}.pdf`);
+        return buffer.slice(0);
+      }
+
+      throw new Error("PDF file is not yet available on cloud storage.");
+    }
+
+    async function openPdfReader(book) {
+      state.reader.book = book;
+      state.reader.zoomScale = null;
+      const savedPage = state.readingProgress[book.id] || 1;
+      state.reader.currentPage = savedPage;
+
+      document.getElementById("readerBookTitle").textContent = book.title;
+      document.getElementById("readerSubjectTag").textContent = book.subject;
+
+      const partTag = document.getElementById("readerPartTag");
+      if (book.groupName) {
+        partTag.textContent = `Part ${book.partNumber || 1}`;
+        partTag.classList.remove("hidden");
+      } else {
+        partTag.classList.add("hidden");
+      }
+
+      const notesPanel = document.getElementById("readerAdminNotesPanel");
+      if (state.isAdmin) {
+        notesPanel.classList.remove("hidden");
+        const existingNote = state.adminNotes[book.id] || { status: "Reading", note: "" };
+        document.getElementById("adminNoteStatus").value = existingNote.status || "Reading";
+        document.getElementById("adminNoteText").value = existingNote.note || "";
+      } else {
+        notesPanel.classList.add("hidden");
+      }
+
+      const nextPartBtn = document.getElementById("pdfNextPartBtn");
+      const nextPartBook = getNextPart(book);
+      if (nextPartBook) {
+        nextPartBtn.classList.remove("hidden");
+        nextPartBtn.onclick = () => openPdfReader(nextPartBook);
+      } else {
+        nextPartBtn.classList.add("hidden");
+      }
+
+      document.getElementById("pdfReaderModal").classList.remove("hidden");
+      document.getElementById("pdfLoadingSpinner").classList.remove("hidden");
+      document.getElementById("pdfErrorBox").classList.add("hidden");
+      document.getElementById("pdfRenderCanvas").classList.add("hidden");
+
+      try {
+        if (!window.pdfjsLib) {
+          throw new Error("PDF viewer library is unavailable offline.");
+        }
+        const arrayBuffer = await resolveBookArrayBuffer(book);
+        const clonedBytes = new Uint8Array(arrayBuffer);
+        const pdfDoc = await window.pdfjsLib.getDocument({ data: clonedBytes }).promise;
+        state.reader.pdfDoc = pdfDoc;
+        state.reader.totalPages = pdfDoc.numPages;
+        state.reader.currentPage = Math.min(Math.max(1, savedPage), pdfDoc.numPages);
+
+        document.getElementById("pdfTotalPagesLabel").textContent = pdfDoc.numPages;
+        document.getElementById("pdfLoadingSpinner").classList.add("hidden");
+        document.getElementById("pdfRenderCanvas").classList.remove("hidden");
+
+        await renderPdfPage(state.reader.currentPage);
+      } catch (err) {
+        document.getElementById("pdfLoadingSpinner").classList.add("hidden");
+        document.getElementById("pdfErrorBox").classList.remove("hidden");
+        document.getElementById("pdfErrorText").textContent = err.message || "Could not load PDF.";
+      }
+    }
+
+    async function renderPdfPage(pageNum) {
+      const { pdfDoc, book } = state.reader;
+      if (!pdfDoc || !book) return;
+
+      const safePage = Math.min(Math.max(1, pageNum), pdfDoc.numPages);
+      state.reader.currentPage = safePage;
+
+      state.readingProgress[book.id] = safePage;
+      localStorage.setItem("edcode_reading_progress", JSON.stringify(state.readingProgress));
+
+      document.getElementById("pdfPageInput").value = safePage;
+      document.getElementById("pdfPrevPageBtn").disabled = safePage <= 1;
+      document.getElementById("pdfNextPageBtn").disabled = safePage >= pdfDoc.numPages;
+
+      if (state.reader.renderTask) {
+        try { state.reader.renderTask.cancel(); } catch (e) {}
+      }
+
+      const page = await pdfDoc.getPage(safePage);
+      const viewportContainer = document.getElementById("pdfCanvasViewport");
+      const unscaled = page.getViewport({ scale: 1 });
+
+      if (!state.reader.zoomScale) {
+        const targetWidth = Math.max(280, viewportContainer.clientWidth - 32);
+        state.reader.zoomScale = Math.min(2.2, targetWidth / unscaled.width);
+      }
+
+      const viewport = page.getViewport({ scale: state.reader.zoomScale });
+      const dpr = window.devicePixelRatio || 1;
+      const canvas = document.getElementById("pdfRenderCanvas");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = Math.floor(viewport.width * dpr);
+      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+      const renderTask = page.render({
+        canvasContext: ctx,
+        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : null,
+        viewport
+      });
+      state.reader.renderTask = renderTask;
+      try {
+        await renderTask.promise;
+      } catch (e) {}
+    }
+
+    function getNextPart(currentBook) {
+      if (!currentBook || !currentBook.groupName) return null;
+      const siblings = state.books
+        .filter((b) => (b.groupName || "").trim() === currentBook.groupName.trim())
+        .sort((a, b) => (a.partNumber || 1) - (b.partNumber || 1));
+      const idx = siblings.findIndex((b) => b.id === currentBook.id);
+      return idx !== -1 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
+    }
+
+    async function downloadBookPdf(book) {
+      try {
+        showToast("Preparing PDF download...");
+        const buffer = await resolveBookArrayBuffer(book);
+        const blob = new Blob([buffer], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = book.fileName || `${book.title}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
+      } catch (err) {
+        if (book.downloadURL) {
+          window.open(book.downloadURL, "_blank", "noopener");
+        } else {
+          showToast("PDF file is not available for download yet.");
+        }
+      }
+    }
+
+    // ==================== DAILY QUESTIONS CRUD ====================
+    async function handleAddDailyQuestion(e) {
+      e.preventDefault();
+      if (!state.isAdmin) return;
+
+      const subject = document.getElementById("dqSubject").value;
+      const question = document.getElementById("dqQuestionText").value.trim();
+      const answer = document.getElementById("dqAnswerText").value.trim();
+      if (!question) return;
+
+      const payload = { subject, question, answer, createdAt: Date.now() };
+      if (useFirebase && currentUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "edcode_questions"), payload);
+      } else {
+        state.questions.unshift({ id: `dq_${Date.now()}`, ...payload });
+      }
+
+      e.target.reset();
+      document.getElementById("adminQuestionPanel").classList.add("hidden");
+      renderAll();
+      showToast("Daily Question published!");
+    }
+
+    async function deleteQuestionRecord(id) {
+      state.questions = state.questions.filter((q) => q.id !== id);
+      if (useFirebase && currentUser) {
+        try {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "edcode_questions", id));
+        } catch (err) {}
+      }
+      renderAll();
+      showToast("Question removed.");
+    }
+
+    // ==================== EDCODE AI (GEMINI API + WORD-BY-WORD STREAM) ====================
+    async function handleAiPromptSubmit(e) {
+      e.preventDefault();
+      if (state.aiBusy) return;
+
+      const input = document.getElementById("aiPromptInput");
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      input.value = "";
+      state.aiBusy = true;
+      document.getElementById("aiSendBtn").disabled = true;
+
+      appendAiMessage("user", prompt);
+      state.aiHistory.push({ role: "user", text: prompt });
+      if (state.aiHistory.length > 8) state.aiHistory = state.aiHistory.slice(-8);
+
+      const answerEl = appendAiMessage("model", "Thinking...");
+
+      try {
+        const langPref = document.getElementById("aiLangSelect").value;
+        const reply = await queryGeminiTutor(state.aiHistory, langPref);
+        await streamWords(answerEl, reply);
+        state.aiHistory.push({ role: "model", text: reply });
+      } catch (err) {
+        answerEl.textContent = "Sorry, I could not connect right now. Please try again in a moment.";
+      } finally {
+        state.aiBusy = false;
+        document.getElementById("aiSendBtn").disabled = false;
+      }
+    }
+
+    function appendAiMessage(role, initialText) {
+      const container = document.getElementById("aiMessagesContainer");
+      const wrap = document.createElement("div");
+
+      if (role === "user") {
+        wrap.className = "flex justify-end";
+        wrap.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-gradient-to-r from-cyan-500 to-violet-600 text-white px-4 py-2.5 text-xs sm:text-sm whitespace-pre-line">${escapeHtml(initialText)}</div>`;
+        container.appendChild(wrap);
+        container.scrollTop = container.scrollHeight;
+        return null;
+      }
+
+      wrap.className = "flex justify-start";
+      wrap.innerHTML = `
+        <div class="max-w-[88%] rounded-2xl rounded-bl-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-3 text-xs sm:text-sm space-y-2.5 shadow-sm">
+          <div class="ai-body whitespace-pre-line leading-relaxed">${escapeHtml(initialText)}</div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+            Reminder: Double-check important formulas, dates, and definitions in your school textbooks.
+          </div>
+        </div>
+      `;
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+      return wrap.querySelector(".ai-body");
+    }
+
+    async function streamWords(el, fullText) {
+      const container = document.getElementById("aiMessagesContainer");
+      const tokens = fullText.split(/(\s+)/);
+      el.textContent = "";
+      for (let i = 0; i < tokens.length; i++) {
+        el.textContent += tokens[i];
+        if (i % 3 === 0) {
+          container.scrollTop = container.scrollHeight;
+          await new Promise((r) => setTimeout(r, 18));
+        }
+      }
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function queryGeminiTutor(history, langPref) {
+      const apiKey = "";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const langRule =
+        langPref === "Auto"
+          ? "Reply in the same language the student uses (English or Kiswahili)."
+          : `Reply clearly in ${langPref}.`;
+
+      const systemInstruction = `You are Edcode AI, a helpful study tutor for students on Edcode Smartcampus. Explain concepts step-by-step in simple, clear language. ${langRule}`;
+
+      const payload = {
+        contents: history.map((m) => ({
+          role: m.role === "model" ? "model" : "user",
+          parts: [{ text: m.text }]
+        })),
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Network error");
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text;
+          throw new Error("Empty response");
+        } catch (err) {
+          if (attempt === delays.length) throw err;
+          await new Promise((r) => setTimeout(r, delays[attempt]));
+        }
+      }
+    }
+
+    // ==================== STUDENT CHAT CRUD ====================
+    async function handleChatSend(e) {
+      e.preventDefault();
+      if (!state.chatName) {
+        document.getElementById("chatNameModal").classList.remove("hidden");
+        return;
+      }
+
+      const input = document.getElementById("chatMessageInput");
+      const text = input.value.trim();
+      if (!text || text.length > 500) return;
+
+      input.value = "";
+      document.getElementById("chatCharCounter").textContent = "0 / 500";
+
+      const msg = { sender: state.chatName, text, createdAt: Date.now() };
+      if (useFirebase && currentUser) {
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "edcode_chat"), msg);
+      } else {
+        state.chatMessages.push({ id: `msg_${Date.now()}`, ...msg });
+        if (state.chatMessages.length > 100) state.chatMessages = state.chatMessages.slice(-100);
+        renderAll();
+      }
+    }
+
+    async function deleteChatMessage(id) {
+      state.chatMessages = state.chatMessages.filter((m) => m.id !== id);
+      if (useFirebase && currentUser) {
+        try {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "edcode_chat", id));
+        } catch (err) {}
+      }
+      renderAll();
+      showToast("Message deleted.");
+    }
+
+    // ==================== FIREBASE REALTIME SYNC ====================
+    function getActiveFirebaseConfig() {
+      const customRaw = localStorage.getItem("edcode_custom_firebase_config");
+      if (customRaw) {
+        try {
+          return JSON.parse(customRaw);
+        } catch (e) {}
+      }
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          return JSON.parse(__firebase_config);
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function initFirebaseSync() {
+      try {
+        const fbConfig = getActiveFirebaseConfig();
+        if (!fbConfig) {
+          setSyncStatus(false, "Local Mode");
+          return;
+        }
+        const app = initializeApp(fbConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        storage = getStorage(app);
+
+        if (!localStorage.getItem("edcode_custom_firebase_config") && typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) {
+          setSyncStatus(false, "Offline");
+          return;
+        }
+        useFirebase = true;
+        setSyncStatus(true, "Live Synced");
+
+        const pinDocRef = doc(db, "artifacts", appId, "public", "data", "edcode_config", "admin");
+        onSnapshot(
+          pinDocRef,
+          (snap) => {
+            if (snap.exists() && snap.data().pin) {
+              state.adminPin = String(snap.data().pin);
+              localStorage.setItem("edcode_admin_pin", state.adminPin);
+            }
+          },
+          () => {}
+        );
+
+        const notesColRef = collection(db, "artifacts", appId, "users", currentUser.uid, "admin_notes");
+        onSnapshot(
+          notesColRef,
+          (snap) => {
+            snap.forEach((d) => {
+              state.adminNotes[d.id] = d.data();
+            });
+            localStorage.setItem("edcode_admin_notes", JSON.stringify(state.adminNotes));
+            if (state.isAdmin) renderLibrary();
+          },
+          () => {}
+        );
+
+        onSnapshot(
+          collection(db, "artifacts", appId, "public", "data", "edcode_books"),
+          (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.books = list;
+            renderAll();
+          },
+          () => {}
+        );
+
+        onSnapshot(
+          collection(db, "artifacts", appId, "public", "data", "edcode_questions"),
+          (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.questions = list;
+            renderAll();
+          },
+          () => {}
+        );
+
+        onSnapshot(
+          collection(db, "artifacts", appId, "public", "data", "edcode_chat"),
+          (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            state.chatMessages = list.slice(-100);
+            renderAll();
+          },
+          () => {}
+        );
+      } catch (e) {
+        useFirebase = false;
+        setSyncStatus(false, "Offline");
+      }
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    function bindAllEvents() {
+      document.getElementById("headerHomeBtn").addEventListener("click", () => switchTab("home"));
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        setDarkMode(!document.documentElement.classList.contains("dark"));
+      });
+
+      document.querySelectorAll(".bottom-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll(".quick-nav-card").forEach((card) => {
+        card.addEventListener("click", () => switchTab(card.dataset.navTarget));
+      });
+
+      // Admin Lock / Unlock / PIN Change
+      document.getElementById("adminLockBtn").addEventListener("click", () => {
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          updateAdminVisibility();
+          showToast("Admin Mode locked.");
+        } else {
+          document.getElementById("adminPinInput").value = "";
+          document.getElementById("adminPinModal").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("quickLockAdminBtn").addEventListener("click", () => {
+        state.isAdmin = false;
+        updateAdminVisibility();
+        showToast("Admin Mode locked.");
+      });
+
+      document.getElementById("cancelAdminPinBtn").addEventListener("click", () => {
+        document.getElementById("adminPinModal").classList.add("hidden");
+      });
+
+      document.getElementById("adminPinForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("adminPinInput").value.trim();
+        if (entered === state.adminPin) {
+          state.isAdmin = true;
+          document.getElementById("adminPinModal").classList.add("hidden");
+          updateAdminVisibility();
+          if (state.activeTab === "library") {
+            document.getElementById("adminUploadPanel").classList.remove("hidden");
+          }
+          showToast("Admin Mode unlocked!");
+        } else {
+          showToast("Incorrect Admin PIN.");
+        }
+      });
+
+      document.getElementById("openChangePinBtn").addEventListener("click", () => {
+        document.getElementById("newAdminPinInput").value = "";
+        document.getElementById("changePinModal").classList.remove("hidden");
+      });
+
+      document.getElementById("cancelChangePinBtn").addEventListener("click", () => {
+        document.getElementById("changePinModal").classList.add("hidden");
+      });
+
+      document.getElementById("changePinForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const nextPin = document.getElementById("newAdminPinInput").value.trim();
+        if (nextPin.length >= 4) {
+          state.adminPin = nextPin;
+          localStorage.setItem("edcode_admin_pin", nextPin);
+          if (useFirebase && currentUser && db) {
+            try {
+              await setDoc(
+                doc(db, "artifacts", appId, "public", "data", "edcode_config", "admin"),
+                { pin: nextPin, updatedAt: Date.now() },
+                { merge: true }
+              );
+            } catch (err) {}
+          }
+          document.getElementById("changePinModal").classList.add("hidden");
+          showToast("Admin PIN updated!");
+        }
+      });
+
+      // Cloud Sync Setup
+      document.getElementById("openCloudSetupBtn").addEventListener("click", () => {
+        document.getElementById("firebaseConfigInput").value = localStorage.getItem("edcode_custom_firebase_config") || "";
+        document.getElementById("cloudSetupModal").classList.remove("hidden");
+      });
+      document.getElementById("cancelCloudSetupBtn").addEventListener("click", () => {
+        document.getElementById("cloudSetupModal").classList.add("hidden");
+      });
+      document.getElementById("clearCloudConfigBtn").addEventListener("click", () => {
+        localStorage.removeItem("edcode_custom_firebase_config");
+        document.getElementById("cloudSetupModal").classList.add("hidden");
+        showToast("Custom cloud config cleared. Reloading...");
+        setTimeout(() => location.reload(), 800);
+      });
+      document.getElementById("cloudSetupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = document.getElementById("firebaseConfigInput").value.trim();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed.apiKey || !parsed.projectId) throw new Error("Missing apiKey or projectId");
+          localStorage.setItem("edcode_custom_firebase_config", JSON.stringify(parsed));
+          document.getElementById("cloudSetupModal").classList.add("hidden");
+          showToast("Cloud config saved! Connecting...");
+          setTimeout(() => location.reload(), 700);
+        } catch (err) {
+          showToast("Invalid JSON. Paste valid Firebase config JSON.");
+        }
+      });
+
+      // Library Controls
+      document.getElementById("toggleUploadPanelBtn").addEventListener("click", () => {
+        document.getElementById("adminUploadPanel").classList.toggle("hidden");
+      });
+      document.getElementById("closeUploadPanelBtn").addEventListener("click", () => {
+        document.getElementById("adminUploadPanel").classList.add("hidden");
+      });
+      document.getElementById("pdfUploadForm").addEventListener("submit", handlePdfUpload);
+
+      document.getElementById("librarySearchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderLibrary();
+      });
+
+      document.querySelectorAll(".type-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedType = btn.dataset.type;
+          renderLibrary();
+        });
+      });
+
+      document.getElementById("cancelEditBookBtn").addEventListener("click", () => {
+        document.getElementById("editBookModal").classList.add("hidden");
+      });
+      document.getElementById("editBookForm").addEventListener("submit", handleEditBookSubmit);
+
+      // PDF Reader Controls
+      document.getElementById("closeReaderBtn").addEventListener("click", () => {
+        document.getElementById("pdfReaderModal").classList.add("hidden");
+        renderLibrary();
+      });
+      document.getElementById("readerDownloadBtn").addEventListener("click", () => {
+        if (state.reader.book) downloadBookPdf(state.reader.book);
+      });
+      document.getElementById("pdfPrevPageBtn").addEventListener("click", () => {
+        renderPdfPage(state.reader.currentPage - 1);
+      });
+      document.getElementById("pdfNextPageBtn").addEventListener("click", () => {
+        renderPdfPage(state.reader.currentPage + 1);
+      });
+      document.getElementById("pdfPageInput").addEventListener("change", (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!isNaN(val)) renderPdfPage(val);
+      });
+      document.getElementById("pdfZoomInBtn").addEventListener("click", () => {
+        if (!state.reader.pdfDoc) return;
+        state.reader.zoomScale = Math.min(3.0, (state.reader.zoomScale || 1) + 0.25);
+        renderPdfPage(state.reader.currentPage);
+      });
+      document.getElementById("pdfZoomOutBtn").addEventListener("click", () => {
+        if (!state.reader.pdfDoc) return;
+        state.reader.zoomScale = Math.max(0.5, (state.reader.zoomScale || 1) - 0.25);
+        renderPdfPage(state.reader.currentPage);
+      });
+      document.getElementById("pdfZoomFitBtn").addEventListener("click", () => {
+        if (!state.reader.pdfDoc) return;
+        state.reader.zoomScale = null;
+        renderPdfPage(state.reader.currentPage);
+      });
+      document.getElementById("saveAdminNoteBtn").addEventListener("click", async () => {
+        if (!state.reader.book) return;
+        const bookId = state.reader.book.id;
+        const notePayload = {
+          status: document.getElementById("adminNoteStatus").value,
+          note: document.getElementById("adminNoteText").value.trim(),
+          page: state.reader.currentPage,
+          updatedAt: Date.now()
+        };
+        state.adminNotes[bookId] = notePayload;
+        localStorage.setItem("edcode_admin_notes", JSON.stringify(state.adminNotes));
+        if (useFirebase && currentUser && db) {
+          try {
+            await setDoc(doc(db, "artifacts", appId, "users", currentUser.uid, "admin_notes", bookId), notePayload);
+          } catch (err) {}
+        }
+        renderLibrary();
+        showToast("Private progress note saved!");
+      });
+
+      // Daily Questions Controls
+      document.getElementById("toggleQuestionFormBtn").addEventListener("click", () => {
+        document.getElementById("adminQuestionPanel").classList.toggle("hidden");
+      });
+      document.getElementById("closeQuestionFormBtn").addEventListener("click", () => {
+        document.getElementById("adminQuestionPanel").classList.add("hidden");
+      });
+      document.getElementById("dailyQuestionForm").addEventListener("submit", handleAddDailyQuestion);
+
+      // Edcode AI Controls
+      document.getElementById("aiChatForm").addEventListener("submit", handleAiPromptSubmit);
+      document.getElementById("clearAiChatBtn").addEventListener("click", () => {
+        state.aiHistory = [];
+        document.getElementById("aiMessagesContainer").innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-br from-cyan-500/10 to-violet-500/10 border border-cyan-500/20 p-4 text-xs sm:text-sm">
+            <p class="font-bold text-cyan-700 dark:text-cyan-300">Conversation cleared. Ready for your next question!</p>
+          </div>
+        `;
+      });
+
+      // Student Chat Controls
+      document.getElementById("editChatNameBtn").addEventListener("click", () => {
+        document.getElementById("chatNameInput").value = state.chatName;
+        document.getElementById("chatNameModal").classList.remove("hidden");
+      });
+      document.getElementById("cancelChatNameBtn").addEventListener("click", () => {
+        document.getElementById("chatNameModal").classList.add("hidden");
+      });
+      document.getElementById("chatNameForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("chatNameInput").value.trim();
+        if (name) {
+          state.chatName = name;
+          localStorage.setItem("edcode_chat_name", name);
+          document.getElementById("chatNameModal").classList.add("hidden");
+          renderChat();
+          showToast(`Chat name set to ${name}`);
+        }
+      });
+      document.getElementById("chatMessageInput").addEventListener("input", (e) => {
+        document.getElementById("chatCharCounter").textContent = `${e.target.value.length} / 500`;
+      });
+      document.getElementById("studentChatForm").addEventListener("submit", handleChatSend);
+    }
+
+    // ==================== INITIALIZE APPLICATION ====================
+    initTheme();
+    bindAllEvents();
+    getAllLocalBooksFromIDB().then((localBooks) => {
+      if (localBooks.length > 0 && state.books.length === 0) {
+        state.books = localBooks.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      renderAll();
+      initFirebaseSync();
+    });
+  </script>
+</body>
+</html>
