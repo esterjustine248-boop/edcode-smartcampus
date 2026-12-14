@@ -221,13 +221,23 @@
         </button>
       </div>
 
-      <!-- ADMIN ONLY: Multi-PDF Upload Panel -->
+      <!-- ADMIN ONLY: 100% Free Multi-PDF & Link Publisher (Works on Firebase Spark Free Plan!) -->
       <div id="adminUploadPanel" class="hidden rounded-3xl bg-white dark:bg-slate-900 border-2 border-violet-500/40 p-5 shadow-lg space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="font-bold text-sm sm:text-base text-violet-600 dark:text-violet-400">
-            Admin Uploader (Up to 50 MB per PDF)
+            Admin Book Publisher (100% Free Spark Plan)
           </h3>
           <button type="button" id="closeUploadPanelBtn" class="text-xs text-slate-400 hover:text-slate-600">Close</button>
+        </div>
+
+        <!-- Mode Tabs: Direct File Upload vs Free Large PDF Link (GitHub / Google Drive up to 50MB+) -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+          <button type="button" id="modeDirectFileBtn" class="py-2 rounded-xl bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 shadow-sm">
+            1. Upload PDF File
+          </button>
+          <button type="button" id="modeExternalLinkBtn" class="py-2 rounded-xl text-slate-500 dark:text-slate-400">
+            2. Large PDF Link (Up to 50MB+)
+          </button>
         </div>
 
         <form id="pdfUploadForm" class="space-y-3.5">
@@ -258,24 +268,40 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1">Author / Exam Board (Optional)</label>
-              <input type="text" id="uploadAuthor" placeholder="e.g., NECTA / Tanzania Institute of Education" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
+              <input type="text" id="uploadAuthor" placeholder="e.g., NECTA / TIE" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1">Split Book Group Name (Optional)</label>
-              <input type="text" id="uploadGroupName" placeholder="Same name groups files into Part 1, 2, 3..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
+              <input type="text" id="uploadGroupName" placeholder="Same name groups into Part 1, 2, 3..." class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
             </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-semibold mb-1">Select PDF File(s) — Max 50 MB each</label>
-            <input type="file" id="uploadPdfFiles" accept="application/pdf,.pdf" multiple required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500/15 file:text-cyan-700 dark:file:text-cyan-300 hover:file:bg-cyan-500/25 cursor-pointer" />
-            <p class="text-[11px] text-slate-400 mt-1">Tip: Connect Cloud Sync Setup so uploaded books stay permanently saved across all student devices.</p>
+          <!-- Direct File Input Box -->
+          <div id="directFileFieldBox">
+            <label class="block text-xs font-semibold mb-1">Select PDF File(s) — Syncs free via Firestore (up to 10 MB per file)</label>
+            <input type="file" id="uploadPdfFiles" accept="application/pdf,.pdf" multiple class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500/15 file:text-cyan-700 dark:file:text-cyan-300 hover:file:bg-cyan-500/25 cursor-pointer" />
+            <p class="text-[11px] text-slate-400 mt-1">Need to publish a 10–50 MB textbook? Switch to <strong>"2. Large PDF Link"</strong> above using your free GitHub repo or Google Drive!</p>
+          </div>
+
+          <!-- External Free Link Box (GitHub Repo PDF or Google Drive Share Link) -->
+          <div id="externalLinkFieldBox" class="hidden space-y-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Book / Past Paper Title</label>
+              <input type="text" id="linkBookTitle" placeholder="e.g., Form 5 Advanced Physics Textbook" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Free PDF URL (GitHub Repo File URL or Google Drive Link)</label>
+              <input type="url" id="linkPdfUrl" placeholder="https://github.com/esterjustine248-boop/edcode-smartcampus/blob/main/book.pdf" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-xs" />
+              <p class="text-[11px] text-slate-400 mt-1">
+                Tip: Upload your 50 MB PDF to your free GitHub repo (<strong>Add file → Upload files</strong>) and paste the link here—GitHub links automatically render right inside the app!
+              </p>
+            </div>
           </div>
 
           <!-- Upload Progress Bar -->
           <div id="uploadProgressBox" class="hidden space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <span id="uploadProgressLabel" class="text-cyan-600 dark:text-cyan-400">Uploading...</span>
+              <span id="uploadProgressLabel" class="text-cyan-600 dark:text-cyan-400">Syncing to Firestore...</span>
               <span id="uploadProgressPct">0%</span>
             </div>
             <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
@@ -528,6 +554,9 @@
       </div>
       <div id="pdfErrorBox" class="hidden my-auto max-w-md rounded-2xl bg-white dark:bg-slate-900 p-6 text-center space-y-3 border border-rose-500/30">
         <p id="pdfErrorText" class="text-xs text-rose-500 font-semibold"></p>
+        <button type="button" id="pdfOpenExternalFallbackBtn" class="hidden px-4 py-2 rounded-xl text-xs font-bold text-white bg-cyan-600">
+          Open PDF Externally
+        </button>
       </div>
       <canvas id="pdfRenderCanvas" class="hidden shadow-2xl rounded-lg bg-white max-w-none"></canvas>
     </div>
@@ -661,9 +690,9 @@
   <div id="cloudSetupModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="space-y-1">
-        <h3 class="font-extrabold text-base">Permanent Cloud Sync (Firebase)</h3>
+        <h3 class="font-extrabold text-base">Permanent Cloud Sync (Free Firebase Firestore)</h3>
         <p class="text-xs text-slate-500 dark:text-slate-400">
-          Paste your free Firebase Web App config JSON below so uploaded books, questions, and chat persist permanently across all student devices.
+          Paste your free Firebase Web App config JSON below so uploaded books, questions, and chat persist permanently across all student devices (Spark $0/month plan).
         </p>
       </div>
       <form id="cloudSetupForm" class="space-y-3">
@@ -693,15 +722,7 @@
       onSnapshot,
       collection
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-    import {
-      getStorage,
-      ref as storageRef,
-      uploadBytesResumable,
-      getDownloadURL,
-      deleteObject
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
-    // Configure PDF.js worker
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -729,14 +750,14 @@
       "from-emerald-500 to-teal-600"
     ];
 
-    const MAX_PDF_BYTES = 50 * 1024 * 1024; // 50 MB
+    const MAX_DIRECT_PDF_BYTES = 10 * 1024 * 1024;
+    const CHUNK_CHAR_SIZE = 700000;
     const IDB_NAME = "edcode_smartcampus_pdfs";
     const IDB_STORE = "pdf_files";
     const appId = typeof __app_id !== "undefined" ? __app_id : "edcode-smartcampus";
 
     let db = null;
     let auth = null;
-    let storage = null;
     let currentUser = null;
     let useFirebase = false;
 
@@ -744,6 +765,7 @@
       activeTab: "home",
       isAdmin: false,
       adminPin: localStorage.getItem("edcode_admin_pin") || "1234",
+      uploadMode: "file",
       books: [],
       questions: [],
       chatMessages: [],
@@ -766,7 +788,6 @@
       }
     };
 
-    // ==================== UTILITIES ====================
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -781,7 +802,7 @@
       banner.textContent = msg;
       banner.classList.remove("hidden");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => banner.classList.add("hidden"), 3200);
+      window._toastTimer = setTimeout(() => banner.classList.add("hidden"), 3600);
     }
 
     function formatTime(ts) {
@@ -819,7 +840,39 @@
       }
     }
 
-    // ==================== THEME & NAVIGATION ====================
+    function normalizePdfUrl(rawUrl) {
+      const url = String(rawUrl || "").trim();
+      const ghMatch = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+      if (ghMatch) {
+        return `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/${ghMatch[3]}`;
+      }
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i) || url.match(/drive\.google\.com\/open\?id=([^&]+)/i);
+      if (driveMatch) {
+        return `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+      }
+      return url;
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      const step = 0x8000;
+      for (let i = 0; i < bytes.length; i += step) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
     function initTheme() {
       const saved = localStorage.getItem("edcode_theme");
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -871,7 +924,20 @@
       renderAll();
     }
 
-    // ==================== INDEXEDDB PDF STORAGE & LOCAL RECOVERY ====================
+    function setUploadMode(mode) {
+      state.uploadMode = mode;
+      const isFile = mode === "file";
+      document.getElementById("directFileFieldBox").classList.toggle("hidden", !isFile);
+      document.getElementById("externalLinkFieldBox").classList.toggle("hidden", isFile);
+
+      document.getElementById("modeDirectFileBtn").className = isFile
+        ? "py-2 rounded-xl bg-white dark:bg-slate-900 text-cyan-600 dark:text-cyan-400 shadow-sm"
+        : "py-2 rounded-xl text-slate-500 dark:text-slate-400";
+      document.getElementById("modeExternalLinkBtn").className = !isFile
+        ? "py-2 rounded-xl bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 shadow-sm"
+        : "py-2 rounded-xl text-slate-500 dark:text-slate-400";
+    }
+
     function openPdfDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(IDB_NAME, 1);
@@ -948,7 +1014,6 @@
       } catch (e) {}
     }
 
-    // ==================== RENDER FUNCTIONS ====================
     function updateHomeStats() {
       document.getElementById("statBooksCount").textContent = state.books.length;
       document.getElementById("statQuestionsCount").textContent = state.questions.length;
@@ -975,7 +1040,6 @@
     }
 
     function renderLibrary() {
-      // Type counts
       const totalAll = state.books.length;
       const totalBooks = state.books.filter((b) => b.type === "Books").length;
       const totalPapers = state.books.filter((b) => b.type === "Past papers").length;
@@ -1004,7 +1068,6 @@
         return matchType && matchSubj && matchSearch;
       });
 
-      // Group split books
       const groupedMap = new Map();
       const displayItems = [];
       filtered.forEach((book) => {
@@ -1279,48 +1342,51 @@
       renderChat();
     }
 
-    // ==================== MULTI-PDF UPLOAD (UP TO 50MB EACH -> FIREBASE STORAGE + FIRESTORE) ====================
-    function uploadPdfToFirebaseStorage(storagePath, file, onProgress) {
-      return new Promise((resolve, reject) => {
-        const fileRef = storageRef(storage, storagePath);
-        const task = uploadBytesResumable(fileRef, file, { contentType: "application/pdf" });
-        task.on(
-          "state_changed",
-          (snap) => {
-            if (snap.totalBytes > 0 && onProgress) {
-              onProgress(snap.bytesTransferred / snap.totalBytes);
+    async function savePdfChunksToFirestore(pdfStorageKey, arrayBuffer, onProgress) {
+      const b64 = arrayBufferToBase64(arrayBuffer);
+      const totalChunks = Math.ceil(b64.length / CHUNK_CHAR_SIZE);
+      for (let idx = 0; idx < totalChunks; idx++) {
+        const slice = b64.slice(idx * CHUNK_CHAR_SIZE, (idx + 1) * CHUNK_CHAR_SIZE);
+        const chunkRef = doc(db, "artifacts", appId, "public", "data", "edcode_pdf_chunks", `${pdfStorageKey}_${idx}`);
+        await setDoc(chunkRef, {
+          pdfStorageKey,
+          chunkIndex: idx,
+          totalChunks,
+          data: slice
+        });
+        if (onProgress) onProgress((idx + 1) / totalChunks);
+      }
+      return totalChunks;
+    }
+
+    async function loadPdfChunksFromFirestore(pdfStorageKey, totalChunks) {
+      let combinedB64 = "";
+      for (let idx = 0; idx < totalChunks; idx++) {
+        const chunkRef = doc(db, "artifacts", appId, "public", "data", "edcode_pdf_chunks", `${pdfStorageKey}_${idx}`);
+        const snap = await new Promise((resolve) => {
+          const unsub = onSnapshot(
+            chunkRef,
+            (docSnap) => {
+              unsub();
+              resolve(docSnap);
+            },
+            () => {
+              unsub();
+              resolve(null);
             }
-          },
-          (err) => reject(err),
-          async () => {
-            try {
-              const url = await getDownloadURL(task.snapshot.ref);
-              resolve(url);
-            } catch (e) {
-              reject(e);
-            }
-          }
-        );
-      });
+          );
+        });
+        if (!snap || !snap.exists()) {
+          throw new Error("Missing PDF chunk in Firestore.");
+        }
+        combinedB64 += snap.data().data || "";
+      }
+      return base64ToArrayBuffer(combinedB64);
     }
 
     async function handlePdfUpload(e) {
       e.preventDefault();
       if (!state.isAdmin) return;
-
-      const fileInput = document.getElementById("uploadPdfFiles");
-      const files = Array.from(fileInput.files || []);
-      if (files.length === 0) {
-        showToast("Please select at least one PDF file.");
-        return;
-      }
-
-      for (const file of files) {
-        if (file.size > MAX_PDF_BYTES) {
-          showToast(`"${file.name}" exceeds the 50 MB limit (${(file.size / (1024 * 1024)).toFixed(1)} MB).`);
-          return;
-        }
-      }
 
       const subject = document.getElementById("uploadSubject").value;
       const type = document.getElementById("uploadType").value;
@@ -1333,6 +1399,60 @@
       const progressLabel = document.getElementById("uploadProgressLabel");
       const submitBtn = document.getElementById("submitUploadBtn");
 
+      if (state.uploadMode === "link") {
+        const title = document.getElementById("linkBookTitle").value.trim();
+        const rawUrl = document.getElementById("linkPdfUrl").value.trim();
+        if (!title || !rawUrl) {
+          showToast("Please enter both a book title and a PDF link.");
+          return;
+        }
+        const downloadURL = normalizePdfUrl(rawUrl);
+        const metadata = {
+          title,
+          subject,
+          type,
+          author,
+          groupName,
+          partNumber: 1,
+          fileName: `${title}.pdf`,
+          downloadURL,
+          chunkCount: 0,
+          createdAt: Date.now()
+        };
+        submitBtn.disabled = true;
+        try {
+          if (useFirebase && currentUser && db) {
+            await addDoc(collection(db, "artifacts", appId, "public", "data", "edcode_books"), metadata);
+          } else {
+            state.books.unshift({ id: `link_${Date.now()}`, ...metadata });
+          }
+          e.target.reset();
+          setUploadMode("link");
+          document.getElementById("adminUploadPanel").classList.add("hidden");
+          renderAll();
+          showToast("PDF Link published to Library!");
+        } catch (err) {
+          showToast("Could not save book. Check Firestore Rules.");
+        } finally {
+          submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      const fileInput = document.getElementById("uploadPdfFiles");
+      const files = Array.from(fileInput.files || []);
+      if (files.length === 0) {
+        showToast("Please select at least one PDF file.");
+        return;
+      }
+
+      for (const file of files) {
+        if (file.size > MAX_DIRECT_PDF_BYTES) {
+          showToast(`"${file.name}" is ${(file.size / (1024 * 1024)).toFixed(1)} MB. For files over 10 MB on the free plan, use "2. Large PDF Link"!`);
+          return;
+        }
+      }
+
       progressBox.classList.remove("hidden");
       submitBtn.disabled = true;
 
@@ -1340,21 +1460,19 @@
         for (let i = 0; i < files.length; i++) {
           const file = files[i];
           const pdfStorageKey = `pdf_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-          const storagePath = `artifacts/${appId}/public/books/${pdfStorageKey}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-
           const arrayBuffer = await file.arrayBuffer();
 
-          let downloadURL = "";
-          if (useFirebase && currentUser && storage) {
-            progressLabel.textContent = `Uploading "${file.name}" to cloud (${i + 1}/${files.length})...`;
-            downloadURL = await uploadPdfToFirebaseStorage(storagePath, file, (ratio) => {
+          let chunkCount = 0;
+          if (useFirebase && currentUser && db) {
+            progressLabel.textContent = `Syncing "${file.name}" to free Firestore (${i + 1}/${files.length})...`;
+            chunkCount = await savePdfChunksToFirestore(pdfStorageKey, arrayBuffer, (ratio) => {
               const overallPct = Math.round(((i + ratio) / files.length) * 100);
               progressBar.style.width = `${overallPct}%`;
               progressPct.textContent = `${overallPct}%`;
             });
           } else {
             const pct = Math.round(((i + 1) / files.length) * 100);
-            progressLabel.textContent = `Saving "${file.name}" (${i + 1}/${files.length})...`;
+            progressLabel.textContent = `Saving "${file.name}" locally (${i + 1}/${files.length})...`;
             progressBar.style.width = `${pct}%`;
             progressPct.textContent = `${pct}%`;
           }
@@ -1370,16 +1488,15 @@
             fileName: file.name,
             fileSize: file.size,
             pdfStorageKey,
-            storagePath: downloadURL ? storagePath : "",
-            downloadURL,
+            chunkCount,
+            downloadURL: "",
             createdAt: Date.now() + i
           };
 
           await savePdfToIDB(pdfStorageKey, arrayBuffer, file.name, metadata);
 
           if (useFirebase && currentUser && db) {
-            const colRef = collection(db, "artifacts", appId, "public", "data", "edcode_books");
-            await addDoc(colRef, metadata);
+            await addDoc(collection(db, "artifacts", appId, "public", "data", "edcode_books"), metadata);
           } else {
             state.books.unshift({ id: pdfStorageKey, ...metadata });
           }
@@ -1390,18 +1507,17 @@
         renderAll();
         showToast(
           useFirebase
-            ? `${files.length} PDF(s) synced live to all students!`
+            ? `${files.length} PDF(s) synced live to all students (100% Free)!`
             : `${files.length} PDF(s) saved locally! Connect Cloud Sync for permanent storage.`
         );
       } catch (err) {
-        showToast("Upload failed. Check your internet connection or storage rules.");
+        showToast("Upload failed. Make sure Firestore Rules are published.");
       } finally {
         submitBtn.disabled = false;
         setTimeout(() => progressBox.classList.add("hidden"), 800);
       }
     }
 
-    // ==================== EDIT & DELETE BOOKS ====================
     function openEditBookModal(book) {
       document.getElementById("editBookId").value = book.id;
       document.getElementById("editBookTitle").value = book.title;
@@ -1442,11 +1558,13 @@
       if (book.pdfStorageKey) {
         await deletePdfFromIDB(book.pdfStorageKey);
       }
-      if (useFirebase && currentUser) {
-        if (book.storagePath && storage) {
-          try {
-            await deleteObject(storageRef(storage, book.storagePath));
-          } catch (err) {}
+      if (useFirebase && currentUser && db) {
+        if (book.pdfStorageKey && book.chunkCount > 0) {
+          for (let idx = 0; idx < book.chunkCount; idx++) {
+            try {
+              await deleteDoc(doc(db, "artifacts", appId, "public", "data", "edcode_pdf_chunks", `${book.pdfStorageKey}_${idx}`));
+            } catch (err) {}
+          }
         }
         try {
           await deleteDoc(doc(db, "artifacts", appId, "public", "data", "edcode_books", book.id));
@@ -1456,24 +1574,30 @@
       showToast("Book deleted from Library.");
     }
 
-    // ==================== IN-APP PDF READER (PDF.JS CANVAS) ====================
     async function resolveBookArrayBuffer(book) {
       const localRecord = await getPdfFromIDB(book.pdfStorageKey || book.id);
       if (localRecord && localRecord.arrayBuffer) {
         return localRecord.arrayBuffer.slice(0);
       }
 
-      if (book.downloadURL) {
-        const response = await fetch(book.downloadURL);
-        if (!response.ok) {
-          throw new Error("Could not download PDF from cloud storage.");
-        }
-        const buffer = await response.arrayBuffer();
-        await savePdfToIDB(book.pdfStorageKey || book.id, buffer, book.fileName || `${book.title}.pdf`);
+      if (useFirebase && db && book.pdfStorageKey && book.chunkCount > 0) {
+        const buffer = await loadPdfChunksFromFirestore(book.pdfStorageKey, book.chunkCount);
+        await savePdfToIDB(book.pdfStorageKey, buffer, book.fileName || `${book.title}.pdf`);
         return buffer.slice(0);
       }
 
-      throw new Error("PDF file is not yet available on cloud storage.");
+      if (book.downloadURL) {
+        const normalized = normalizePdfUrl(book.downloadURL);
+        const response = await fetch(normalized);
+        if (!response.ok) {
+          throw new Error("Could not fetch linked PDF directly (CORS restricted). Use Open PDF Externally below.");
+        }
+        const buffer = await response.arrayBuffer();
+        await savePdfToIDB(book.id, buffer, book.fileName || `${book.title}.pdf`);
+        return buffer.slice(0);
+      }
+
+      throw new Error("PDF file is not available.");
     }
 
     async function openPdfReader(book) {
@@ -1537,6 +1661,13 @@
         document.getElementById("pdfLoadingSpinner").classList.add("hidden");
         document.getElementById("pdfErrorBox").classList.remove("hidden");
         document.getElementById("pdfErrorText").textContent = err.message || "Could not load PDF.";
+        const fallbackBtn = document.getElementById("pdfOpenExternalFallbackBtn");
+        if (book.downloadURL) {
+          fallbackBtn.classList.remove("hidden");
+          fallbackBtn.onclick = () => window.open(book.downloadURL, "_blank", "noopener");
+        } else {
+          fallbackBtn.classList.add("hidden");
+        }
       }
     }
 
@@ -1619,7 +1750,6 @@
       }
     }
 
-    // ==================== DAILY QUESTIONS CRUD ====================
     async function handleAddDailyQuestion(e) {
       e.preventDefault();
       if (!state.isAdmin) return;
@@ -1653,7 +1783,6 @@
       showToast("Question removed.");
     }
 
-    // ==================== EDCODE AI (GEMINI API + WORD-BY-WORD STREAM) ====================
     async function handleAiPromptSubmit(e) {
       e.preventDefault();
       if (state.aiBusy) return;
@@ -1764,7 +1893,6 @@
       }
     }
 
-    // ==================== STUDENT CHAT CRUD ====================
     async function handleChatSend(e) {
       e.preventDefault();
       if (!state.chatName) {
@@ -1800,7 +1928,6 @@
       showToast("Message deleted.");
     }
 
-    // ==================== FIREBASE REALTIME SYNC ====================
     function getActiveFirebaseConfig() {
       const customRaw = localStorage.getItem("edcode_custom_firebase_config");
       if (customRaw) {
@@ -1826,7 +1953,6 @@
         const app = initializeApp(fbConfig);
         auth = getAuth(app);
         db = getFirestore(app);
-        storage = getStorage(app);
 
         if (!localStorage.getItem("edcode_custom_firebase_config") && typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
@@ -1907,7 +2033,6 @@
       }
     }
 
-    // ==================== EVENT BINDINGS ====================
     function bindAllEvents() {
       document.getElementById("headerHomeBtn").addEventListener("click", () => switchTab("home"));
       document.getElementById("themeToggleBtn").addEventListener("click", () => {
@@ -1921,7 +2046,6 @@
         card.addEventListener("click", () => switchTab(card.dataset.navTarget));
       });
 
-      // Admin Lock / Unlock / PIN Change
       document.getElementById("adminLockBtn").addEventListener("click", () => {
         if (state.isAdmin) {
           state.isAdmin = false;
@@ -1988,7 +2112,6 @@
         }
       });
 
-      // Cloud Sync Setup
       document.getElementById("openCloudSetupBtn").addEventListener("click", () => {
         document.getElementById("firebaseConfigInput").value = localStorage.getItem("edcode_custom_firebase_config") || "";
         document.getElementById("cloudSetupModal").classList.remove("hidden");
@@ -2017,13 +2140,14 @@
         }
       });
 
-      // Library Controls
       document.getElementById("toggleUploadPanelBtn").addEventListener("click", () => {
         document.getElementById("adminUploadPanel").classList.toggle("hidden");
       });
       document.getElementById("closeUploadPanelBtn").addEventListener("click", () => {
         document.getElementById("adminUploadPanel").classList.add("hidden");
       });
+      document.getElementById("modeDirectFileBtn").addEventListener("click", () => setUploadMode("file"));
+      document.getElementById("modeExternalLinkBtn").addEventListener("click", () => setUploadMode("link"));
       document.getElementById("pdfUploadForm").addEventListener("submit", handlePdfUpload);
 
       document.getElementById("librarySearchInput").addEventListener("input", (e) => {
@@ -2043,7 +2167,6 @@
       });
       document.getElementById("editBookForm").addEventListener("submit", handleEditBookSubmit);
 
-      // PDF Reader Controls
       document.getElementById("closeReaderBtn").addEventListener("click", () => {
         document.getElementById("pdfReaderModal").classList.add("hidden");
         renderLibrary();
@@ -2096,7 +2219,6 @@
         showToast("Private progress note saved!");
       });
 
-      // Daily Questions Controls
       document.getElementById("toggleQuestionFormBtn").addEventListener("click", () => {
         document.getElementById("adminQuestionPanel").classList.toggle("hidden");
       });
@@ -2105,7 +2227,6 @@
       });
       document.getElementById("dailyQuestionForm").addEventListener("submit", handleAddDailyQuestion);
 
-      // Edcode AI Controls
       document.getElementById("aiChatForm").addEventListener("submit", handleAiPromptSubmit);
       document.getElementById("clearAiChatBtn").addEventListener("click", () => {
         state.aiHistory = [];
@@ -2116,7 +2237,6 @@
         `;
       });
 
-      // Student Chat Controls
       document.getElementById("editChatNameBtn").addEventListener("click", () => {
         document.getElementById("chatNameInput").value = state.chatName;
         document.getElementById("chatNameModal").classList.remove("hidden");
@@ -2141,7 +2261,6 @@
       document.getElementById("studentChatForm").addEventListener("submit", handleChatSend);
     }
 
-    // ==================== INITIALIZE APPLICATION ====================
     initTheme();
     bindAllEvents();
     getAllLocalBooksFromIDB().then((localBooks) => {
